@@ -53,6 +53,10 @@ class ContentController extends Controller
                 'specifications' => ['nullable', 'string'],
                 'capacity' => ['nullable', 'string', 'max:120'],
                 'price_label' => ['nullable', 'string', 'max:120'],
+                'daily_rate' => ['nullable', 'integer', 'min:0'],
+                'operator_daily_rate' => ['nullable', 'integer', 'min:0'],
+                'delivery_fee' => ['nullable', 'integer', 'min:0'],
+                'pickup_fee' => ['nullable', 'integer', 'min:0'],
                 'is_published' => ['nullable', 'boolean'],
             ];
         }

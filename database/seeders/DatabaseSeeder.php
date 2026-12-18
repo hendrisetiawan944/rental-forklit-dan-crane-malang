@@ -9,11 +9,15 @@ use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder {
  public function run(): void {
-  User::updateOrCreate(['email'=>env('ADMIN_EMAIL', 'admin@example.com')], [
-   'name'=>env('ADMIN_NAME', 'Administrator'),
-   'username'=>env('ADMIN_USERNAME', 'admin'),
+  $adminPassword=config('admin.password');
+  if(!is_string($adminPassword)||strlen($adminPassword)<12){
+   throw new \RuntimeException('Set ADMIN_PASSWORD in .env to at least 12 characters before seeding.');
+  }
+  User::updateOrCreate(['email'=>config('admin.email')], [
+   'name'=>config('admin.name'),
+   'username'=>config('admin.username'),
    'role'=>'admin',
-   'password'=>Hash::make(env('ADMIN_PASSWORD', 'change-me-now')),
+   'password'=>Hash::make($adminPassword),
   ]);
   foreach (['company_name'=>'Rental Forklift dan Crane Malang','whatsapp'=>'6281234567890','phone'=>'(0341) 000000','email'=>'info@rentalforkliftmalang.com','address'=>'Malang, Jawa Timur','maps_embed'=>''] as $key=>$value) Setting::firstOrCreate(['key'=>$key],['value'=>$value]);
   foreach ([

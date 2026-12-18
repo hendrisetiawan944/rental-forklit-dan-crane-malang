@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\ContactAdminController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SearchAdminController;
 
 Route::get('/', [FrontendController::class, 'home'])->name('home');
 Route::get('/cari', [FrontendController::class, 'search'])->name('search');
@@ -27,6 +28,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('role.admin')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/cari', [SearchAdminController::class, 'index'])->name('search');
 
         Route::get('/layanan', [ContentController::class, 'index'])->defaults('type', 'services')->name('services.index');
         Route::get('/layanan/create', [ContentController::class, 'create'])->defaults('type', 'services')->name('services.create');
