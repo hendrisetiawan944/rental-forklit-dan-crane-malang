@@ -1,0 +1,25 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Logo Rental Forklift dan Crane</title>
+  <circle cx="128" cy="128" r="113" fill="#f8fbfc" stroke="#10233d" stroke-width="9"/>
+  <circle cx="128" cy="128" r="98" fill="#dce5e4"/>
+  <path d="M43 127 83 83l24 24 23-29 82 58H43Z" fill="#1c5678" stroke="#10233d" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M69 121 83 99l13 13 11-9 22 18H69Zm61-13 17-23 14 17 12-8 33 30h-59Z" fill="#f8fbfc"/>
+  <path d="M105 72a31 31 0 0 1 46 0l-23-7-23 7Z" fill="#ffb51b" stroke="#10233d" stroke-width="5"/>
+  <path d="M48 191h160" stroke="#10233d" stroke-width="9" stroke-linecap="round"/>
+  <path d="M52 187V62l52 95" fill="none" stroke="#10233d" stroke-width="11" stroke-linejoin="round"/>
+  <path d="m57 69 13-9 8 12-13 9Zm15 24 13-9 8 12-13 9Zm15 25 13-9 8 12-13 9Z" fill="#ffb51b" stroke="#10233d" stroke-width="4"/>
+  <path d="M52 62h56" stroke="#10233d" stroke-width="10" stroke-linecap="round"/>
+  <path d="M105 62v76" stroke="#10233d" stroke-width="4"/>
+  <path d="M99 135h12v12a6 6 0 0 1-12 0v-12Z" fill="#ffb51b" stroke="#10233d" stroke-width="4"/>
+  <path d="M87 170h58v20H87z" fill="#ffb51b" stroke="#10233d" stroke-width="6"/>
+  <path d="M94 150h40v24H94z" fill="#1c5678" stroke="#10233d" stroke-width="6"/>
+  <path d="M100 154h17v15h-17z" fill="#d9edf2" stroke="#10233d" stroke-width="3"/>
+  <path d="M116 147h21v41h-8v-29h-13z" fill="#ffb51b" stroke="#10233d" stroke-width="5"/>
+  <path d="M137 188h28v5h-28z" fill="#10233d"/>
+  <circle cx="103" cy="190" r="10" fill="#10233d" stroke="#ffb51b" stroke-width="4"/>
+  <circle cx="140" cy="190" r="10" fill="#10233d" stroke="#ffb51b" stroke-width="4"/>
+  <path d="M146 166h19l8 8v15h-27z" fill="#ffb51b" stroke="#10233d" stroke-width="5"/>
+  <path d="M151 170h10v9h-10z" fill="#d9edf2" stroke="#10233d" stroke-width="3"/>
+  <circle cx="154" cy="190" r="8" fill="#10233d" stroke="#ffb51b" stroke-width="4"/>
+  <circle cx="169" cy="190" r="8" fill="#10233d" stroke="#ffb51b" stroke-width="4"/>
+</svg>

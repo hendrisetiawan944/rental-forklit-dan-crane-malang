@@ -1,8 +1,8 @@
-@extends('admin.layout')
+﻿@extends('admin.layout')
 @section('heading','Dashboard')
 @section('content')
 <style>
-    .dashboard-hero{position:relative;overflow:hidden;border:0;border-radius:20px;background:linear-gradient(112deg,#102b50 0%,#15509a 55%,#f2a20b 150%);color:#fff;box-shadow:0 12px 32px #102b5025}
+    .dashboard-hero{position:relative;overflow:hidden;border:0;border-radius:20px;background:linear-gradient(90deg,rgba(13,38,72,.96) 0%,rgba(18,66,120,.86) 55%,rgba(13,38,72,.54) 100%),url("https://images.unsplash.com/photo-1740914994657-f1cdffdc418e?auto=format&fit=crop&w=1800&q=85") center 52%/cover no-repeat;color:#fff;box-shadow:0 12px 32px #102b5025}
     .dashboard-hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff25;border-radius:50%;right:-70px;top:-145px;box-shadow:0 0 0 32px #ffffff0b,0 0 0 68px #ffffff08}
     .dashboard-hero-content{position:relative;z-index:1;max-width:720px}
     .dashboard-hero h2{font-size:clamp(1.7rem,3vw,2.6rem);font-weight:850;letter-spacing:-.04em}
@@ -41,7 +41,7 @@
             <span class="small text-white-50 ms-sm-2"><i class="fa-regular fa-calendar me-1"></i>{{ now('Asia/Jakarta')->translatedFormat('l, d F Y') }}</span>
         </div>
     </div>
-    <i class="fa-solid fa-truck-moving hero-icon" aria-hidden="true"></i>
+
 </section>
 
 <div class="row g-3 mb-4">
@@ -121,3 +121,4 @@
     </div>
 </section>
 @endsection
+
