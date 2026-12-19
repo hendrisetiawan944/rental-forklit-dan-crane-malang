@@ -38,7 +38,7 @@ class DashboardController extends Controller {
   $areaPath=$linePath.' L '.$chartRight.' '.$chartBottom.' L '.$chartLeft.' '.$chartBottom.' Z';
 
   return view('admin.dashboard',[
-   'counts'=>['Armada & Layanan'=>Service::count(),'Artikel'=>Article::count(),'Berita'=>News::count(),'Pesan masuk'=>Contact::count()],
+   'counts'=>['Armada & Layanan'=>Service::count(),'Artikel'=>Article::count(),'Berita'=>News::count(),'Pesanan masuk'=>Contact::count()],
    'unreadCount'=>Contact::where('status','new')->count(),
    'dailyMessages'=>$dailyMessages,
    'chartMax'=>$chartMax,
@@ -50,3 +50,4 @@ class DashboardController extends Controller {
   ]);
  }
 }
+

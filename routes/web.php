@@ -20,6 +20,7 @@ Route::get('/berita', [FrontendController::class, 'news'])->name('news.index');
 Route::get('/berita/{slug}', [FrontendController::class, 'newsDetail'])->name('news.show');
 Route::get('/hubungi-kami', [FrontendController::class, 'contact'])->name('contact');
 Route::post('/hubungi-kami', [ContactController::class, 'store'])->name('contact.store');
+Route::post('/pesanan', [ContactController::class, 'storeBooking'])->name('booking.store');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -53,3 +54,4 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/pengaturan', [SettingController::class, 'update'])->name('settings.update');
     });
 });
+

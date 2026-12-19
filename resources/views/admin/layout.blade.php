@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="id">
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +19,7 @@
             <a href="{{ route('admin.services.index') }}" class="{{ request()->routeIs('admin.services.*') ? 'active' : '' }}"><svg class="equipment-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 5v19h3V8h13v16h3V5H5Zm4 8v11h13V13H9Zm3 3h7v5h-7v-5Zm-1 10a3 3 0 1 0 6 0h-3a0 0 0 1 1-0 0h-3Zm9 0a3 3 0 1 0 6 0h-3a0 0 1 1-0 0h-3ZM2 26h27v2H2v-2Zm21-9h5l3 4v5h-3v-3h-5v-6Z" fill="currentColor"/></svg><span class="nav-label">Armada & Layanan</span></a>
             <a href="{{ route('admin.articles.index') }}" class="{{ request()->routeIs('admin.articles.*') ? 'active' : '' }}"><i class="fa-solid fa-file-lines"></i><span class="nav-label">Artikel</span></a>
             <a href="{{ route('admin.news.index') }}" class="{{ request()->routeIs('admin.news.*') ? 'active' : '' }}"><i class="fa-solid fa-newspaper"></i><span class="nav-label">Berita</span></a>
-            <a href="{{ route('admin.contacts.index') }}" class="{{ request()->routeIs('admin.contacts.*') ? 'active' : '' }}"><i class="fa-solid fa-inbox"></i><span class="nav-label">Pesan Masuk</span></a>
+            <a href="{{ route('admin.contacts.index') }}" class="{{ request()->routeIs('admin.contacts.*') ? 'active' : '' }}"><i class="fa-solid fa-inbox"></i><span class="nav-label">Pesanan Masuk</span></a>
             <a href="{{ route('admin.settings.edit') }}" class="{{ request()->routeIs('admin.settings.*') ? 'active' : '' }}"><i class="fa-solid fa-gear"></i><span class="nav-label">Pengaturan</span></a>
         </nav>
         <a href="{{ route('home') }}" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i><span class="nav-label">Lihat Website</span></a>
@@ -30,7 +30,7 @@
             <div class="topbar-title"><div class="small text-secondary">Administrator</div><h1 class="h3 fw-bold mb-0">@yield('heading','Dashboard')</h1></div>
             <form class="admin-search" action="{{ route('admin.search') }}" method="GET" role="search">
                 <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                <input type="search" name="q" value="{{ request()->routeIs('admin.search') ? request('q') : '' }}" placeholder="Cari armada, konten, atau pesan..." minlength="2" maxlength="100" aria-label="Cari di panel admin" required>
+                <input type="search" name="q" value="{{ request()->routeIs('admin.search') ? request('q') : '' }}" placeholder="Cari armada, konten, atau pesanan..." minlength="2" maxlength="100" aria-label="Cari di panel admin" required>
                 <button type="submit">Cari</button>
             </form>
             <div class="admin-user"><div class="profile-info"><div class="fw-semibold">{{ auth()->user()->name }}</div><div class="small text-secondary">Administrator</div></div><div class="profile" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</div></div>
@@ -42,6 +42,8 @@
 </div>
 </body>
 </html>
+
+
 
 
 

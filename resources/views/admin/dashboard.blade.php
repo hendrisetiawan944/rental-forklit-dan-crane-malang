@@ -1,4 +1,4 @@
-﻿@extends('admin.layout')
+@extends('admin.layout')
 @section('heading','Dashboard')
 @section('content')
 <style>
@@ -35,7 +35,7 @@
     <div class="dashboard-hero-content">
         <span class="badge rounded-pill text-bg-warning text-dark mb-3"><i class="fa-solid fa-gauge-high me-1"></i> Ringkasan pengelolaan</span>
         <h2 class="mb-2">Rental Forklift dan Crane <span class="text-warning">Malang</span></h2>
-        <p class="mb-4 text-white-50">Pantau armada, konten, dan pesan pelanggan dari satu tempat.</p>
+        <p class="mb-4 text-white-50">Pantau armada, konten, dan pesanan pelanggan dari satu tempat.</p>
         <div class="d-flex flex-wrap align-items-center gap-2">
             <a href="{{ route('home') }}" target="_blank" rel="noopener" class="btn btn-warning fw-bold rounded-pill px-4">Lihat Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
             <span class="small text-white-50 ms-sm-2"><i class="fa-regular fa-calendar me-1"></i>{{ now('Asia/Jakarta')->translatedFormat('l, d F Y') }}</span>
@@ -45,8 +45,8 @@
 </section>
 
 <div class="row g-3 mb-4">
-    @php($statRoutes=['Armada & Layanan'=>'admin.services.index','Artikel'=>'admin.articles.index','Berita'=>'admin.news.index','Pesan masuk'=>'admin.contacts.index'])
-    @php($statIcons=['Armada & Layanan'=>'fa-truck-moving','Artikel'=>'fa-file-lines','Berita'=>'fa-newspaper','Pesan masuk'=>'fa-envelope'])
+    @php($statRoutes=['Armada & Layanan'=>'admin.services.index','Artikel'=>'admin.articles.index','Berita'=>'admin.news.index','Pesanan masuk'=>'admin.contacts.index'])
+    @php($statIcons=['Armada & Layanan'=>'fa-truck-moving','Artikel'=>'fa-file-lines','Berita'=>'fa-newspaper','Pesanan masuk'=>'fa-clipboard-list'])
     @foreach($counts as $label => $count)
         <div class="col-6 col-xl-3">
             <a class="dashboard-stat" href="{{ route($statRoutes[$label]) }}">
@@ -61,10 +61,10 @@
     <div class="col-12 col-xl-7">
         <section class="card admin-card p-3 p-md-4 h-100">
             <div class="d-flex justify-content-between align-items-start gap-3">
-                <div><h2 class="h5 fw-bold mb-1">Grafik pesan masuk</h2><p class="text-secondary small mb-2">Jumlah pesan harian selama 30 hari terakhir.</p><span class="dashboard-chart-summary"><i class="fa-regular fa-envelope" aria-hidden="true"></i>{{ number_format($chartTotal) }} pesan</span></div>
+                <div><h2 class="h5 fw-bold mb-1">Grafik pesanan masuk</h2><p class="text-secondary small mb-2">Jumlah pesanan harian selama 30 hari terakhir.</p><span class="dashboard-chart-summary"><i class="fa-regular fa-envelope" aria-hidden="true"></i>{{ number_format($chartTotal) }} pesanan</span></div>
                 <span class="dashboard-unread-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
             </div>
-            <div class="dashboard-chart" role="img" aria-label="Grafik garis jumlah pesan harian selama 30 hari terakhir">
+            <div class="dashboard-chart" role="img" aria-label="Grafik garis jumlah pesanan harian selama 30 hari terakhir">
                 <svg viewBox="0 0 940 230" preserveAspectRatio="none" aria-hidden="true">
                     <defs><linearGradient id="dashboardChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#1680f8" stop-opacity=".22"/><stop offset="75%" stop-color="#1680f8" stop-opacity=".07"/><stop offset="100%" stop-color="#1680f8" stop-opacity=".01"/></linearGradient></defs>
                     @for($tick=0;$tick<=4;$tick++)
@@ -76,7 +76,7 @@
                     <path class="dashboard-chart-area" d="{{ $chartAreaPath }}"/>
                     <path class="dashboard-chart-line" d="{{ $chartLinePath }}"/>
                     @foreach($dailyMessages as $point)
-                        @if($point['count']>0)<circle class="dashboard-chart-point" cx="{{ $point['x'] }}" cy="{{ $point['y'] }}" r="4"><title>{{ $point['label'] }}: {{ $point['count'] }} pesan</title></circle>@endif
+                        @if($point['count']>0)<circle class="dashboard-chart-point" cx="{{ $point['x'] }}" cy="{{ $point['y'] }}" r="4"><title>{{ $point['label'] }}: {{ $point['count'] }} pesanan</title></circle>@endif
                     @endforeach
                 </svg>
                 @foreach($dailyMessages as $index=>$point)
@@ -88,7 +88,7 @@
     <div class="col-12 col-xl-5">
         <section class="card admin-card p-3 p-md-4 h-100">
             <a href="{{ route('admin.contacts.index') }}" class="card admin-card dashboard-unread mb-3">
-                <span class="d-flex align-items-center gap-3"><span class="dashboard-unread-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><span><strong class="d-block">Pesan belum dibaca</strong><small class="text-secondary">Pesan yang perlu ditindaklanjuti</small></span></span>
+                <span class="d-flex align-items-center gap-3"><span class="dashboard-unread-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span><span><strong class="d-block">Pesanan baru</strong><small class="text-secondary">Pesanan yang perlu ditindaklanjuti</small></span></span>
                 <span class="d-flex align-items-center gap-2"><span class="fs-2 fw-bold">{{ number_format($unreadCount) }}</span><i class="fa-solid fa-arrow-right text-secondary" aria-hidden="true"></i></span>
             </a>
             <div class="d-flex justify-content-between align-items-center mb-2"><div><h2 class="h5 fw-bold mb-0">Armada & Layanan populer</h2><small class="text-secondary">Diurutkan menurut tayangan</small></div><i class="fa-solid fa-ranking-star text-warning fs-4" aria-hidden="true"></i></div>
@@ -104,21 +104,25 @@
 
 <section class="card admin-card p-3 p-md-4">
     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
-        <div><h2 class="h5 fw-bold mb-1">Pesan terbaru</h2><p class="text-secondary small mb-0">Pesan yang dikirim melalui formulir website.</p></div>
-        <a href="{{ route('admin.contacts.index') }}" class="btn btn-outline-primary rounded-pill px-3 d-inline-flex align-items-center justify-content-center gap-2"><span>Lihat semua pesan</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <div><h2 class="h5 fw-bold mb-1">Pesanan terbaru</h2><p class="text-secondary small mb-0">Permintaan pemesanan dari halaman armada dan layanan.</p></div>
+        <a href="{{ route('admin.contacts.index') }}" class="btn btn-outline-primary rounded-pill px-3 d-inline-flex align-items-center justify-content-center gap-2"><span>Lihat semua pesanan</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </div>
     <div class="table-responsive">
         <table class="table mb-0">
-            <thead><tr><th>Nama</th><th>Email</th><th>Subjek</th><th>Status</th><th>Tanggal</th></tr></thead>
+            <thead><tr><th>Pemesan</th><th>Email</th><th>Unit / Subjek</th><th>Status</th><th>Waktu masuk</th></tr></thead>
             <tbody>
                 @forelse($contacts as $c)
-                    <tr><td class="fw-semibold">{{ $c->name }}</td><td>{{ $c->email }}</td><td>{{ $c->subject }}</td><td><span class="badge {{ $c->status === 'new' ? 'text-bg-primary' : 'text-bg-light' }}">{{ $c->status === 'new' ? 'Baru' : ucfirst($c->status) }}</span></td><td class="text-nowrap">{{ $c->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }}</td></tr>
+                    <tr><td class="fw-semibold">{{ $c->name }}</td><td>{{ $c->email }}</td><td>{{ $c->subject }}</td><td><span class="badge {{ $c->status === 'new' ? 'text-bg-primary' : 'text-bg-light' }}">{{ $c->status === 'new' ? 'Baru' : ($c->status === 'read' ? 'Diproses' : 'Dihubungi') }}</span></td><td class="text-nowrap">{{ $c->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }}</td></tr>
                 @empty
-                    <tr><td colspan="5" class="text-center text-secondary py-4">Belum ada pesan masuk.</td></tr>
+                    <tr><td colspan="5" class="text-center text-secondary py-4">Belum ada pesanan masuk.</td></tr>
                 @endforelse
             </tbody>
         </table>
     </div>
 </section>
 @endsection
+
+
+
+
 

@@ -34,6 +34,8 @@
     .booking-input{border:1px solid #d8e1ed;border-radius:10px;font-size:.9rem}
     .booking-input:focus{border-color:#3778ef;box-shadow:0 0 0 .18rem #3778ef20}
     .duration-panel{padding:13px;border:1px solid #e0e8f2;border-radius:12px;background:#f9fbfe}
+    .duration-price-summary{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #e0e8f2;color:#52627a;font-size:.76rem}
+    .duration-price-summary strong{color:#175cbe}
     .duration-buttons{display:flex;gap:6px;flex-wrap:wrap}
     .duration-button{flex:1;min-width:58px;padding:6px 8px;border:1px solid #d9e2ee;border-radius:8px;background:#fff;color:#58677e;font-size:.75rem}
     .duration-button.active{border-color:#2868ef;color:#1558d4;background:#eef4ff}
@@ -79,10 +81,14 @@
                             @if($service->specifications)<div class="unit-specification-text">{!! nl2br(e($service->specifications)) !!}</div>@endif
                         </section>
                     @endif
-                    @if($service->description || $service->excerpt)
+                    <section class="unit-info-section">
+                        <h2 class="unit-info-title"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Deskripsi Unit</h2>
+                        <p class="mb-0">{!! nl2br(e($service->description ?: $service->excerpt ?: 'Unit '.($service->brand_model ?: $service->title).' tersedia untuk mendukung kebutuhan pekerjaan sesuai jenis unit dan spesifikasi yang tercantum di atas. Kami dapat membantu mencocokkan kebutuhan kapasitas, kondisi lokasi, dan durasi penggunaan dengan unit yang sesuai. Hubungi kami untuk konsultasi lebih lanjut.')) !!}</p>
+                    </section>
+                    @if($service->description || $service->excerpt || str_contains(strtolower((string) $service->category), 'crane'))
                         <section class="unit-info-section">
                             <h2 class="unit-info-title"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Ringkasan Unit</h2>
-                            <p class="mb-0">{!! nl2br(e($service->description ?: $service->excerpt)) !!}</p>
+                            <p class="mb-0">{!! nl2br(e($service->description ?: $service->excerpt ?: 'Unit crane ini mendukung kebutuhan pengangkatan dan pemindahan material di area proyek. Hubungi kami untuk konsultasi kapasitas dan kebutuhan crane.')) !!}</p>
                         </section>
                     @endif
                 </div>
@@ -92,17 +98,18 @@
             <section class="booking-card" aria-labelledby="booking-title">
                 <div class="booking-head"><span class="booking-head-icon"><i class="fa-regular fa-calendar-check"></i></span><span><strong id="booking-title" class="d-block">Estimasi & Pemesanan</strong><small class="text-white-50">Perkiraan biaya sewa unit</small></span></div>
                 <div class="booking-body">
+                    @if($errors->any())<div class="alert alert-danger py-2 small"><strong>Pesanan belum terkirim.</strong><ul class="mb-0 mt-1">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
                     @if($hasRentalRates)
-                        <form id="rental-estimator" data-wa="{{ $whatsappNumber }}" data-unit="{{ $service->title }}" data-daily-rate="{{ $service->daily_rate }}">
+                        <form id="rental-estimator" method="POST" action="{{ route('booking.store') }}" data-daily-rate="{{ $service->daily_rate }}">@csrf<input type="hidden" name="service_id" value="{{ $service->id }}"><input type="hidden" id="rental-coordinates" name="coordinates">
+                            <div class="row g-2 mb-3"><div class="col-12"><label class="booking-label" for="booking-order-name">Nama pesanan / unit</label><input id="booking-order-name" class="form-control booking-input" name="order_name" value="{{ old('order_name', $service->brand_model ?: $service->title) }}" maxlength="120" required></div><div class="col-12"><label class="booking-label" for="booking-name">Nama pemesan</label><input id="booking-name" class="form-control booking-input" name="name" value="{{ old('name') }}" maxlength="120" autocomplete="name" required></div><div class="col-12"><label class="booking-label" for="rental-quantity">Jumlah unit dipesan</label><input id="rental-quantity" class="form-control booking-input" type="number" name="quantity" min="1" max="100" step="1" value="{{ old('quantity', 1) }}" required></div><div class="col-12"><label class="booking-label" for="booking-email">Email</label><input id="booking-email" class="form-control booking-input" type="email" name="email" value="{{ old('email') }}" maxlength="190" autocomplete="email" required></div><div class="col-12"><label class="booking-label" for="booking-phone">Nomor WhatsApp</label><input id="booking-phone" class="form-control booking-input" name="phone" value="{{ old('phone') }}" maxlength="40" autocomplete="tel" required></div><div class="col-12"><label class="booking-label" for="booking-description">Deskripsi / catatan tambahan (opsional)</label><textarea id="booking-description" class="form-control booking-input" name="description" rows="3" maxlength="1000" placeholder="Tambahkan kebutuhan khusus jika ada">{{ old('description') }}</textarea></div></div>
                             <div class="mb-3"><span class="booking-label d-block">Tarif sewa</span><div class="form-control booking-input bg-light">Harian — Rp {{ number_format($service->daily_rate, 0, ',', '.') }} / hari</div></div>
                             <div class="duration-panel mb-3">
-                                <div class="d-flex justify-content-between align-items-center mb-2"><label class="booking-label mb-0" for="rental-days">Durasi sewa</label><span class="badge text-bg-primary"><span id="duration-value">1</span> hari</span></div>
-                                <div class="duration-buttons mb-2">@foreach([1,3,7,14,30] as $days)<button type="button" class="duration-button {{ $days===1?'active':'' }}" data-days="{{ $days }}">{{ $days }} hari</button>@endforeach</div>
-                                <input id="rental-days" class="form-range mb-0" type="range" min="1" max="30" value="1" aria-label="Durasi sewa dalam hari">
-                            </div>
-                            <div class="row g-2 mb-3">
-                                <div class="col-6"><label class="booking-label" for="rental-date">Tanggal mulai</label><input id="rental-date" class="form-control booking-input" type="date" min="{{ now('Asia/Jakarta')->format('Y-m-d') }}" value="{{ now('Asia/Jakarta')->format('Y-m-d') }}" required></div>
-                                <div class="col-6"><label class="booking-label" for="rental-location">Lokasi pengiriman</label><div class="input-group"><input id="rental-location" class="form-control booking-input" type="text" maxlength="160" placeholder="Ketik alamat atau pilih titik di peta" autocomplete="street-address" required><button id="search-delivery-location" class="btn btn-outline-primary" type="button" aria-label="Cari alamat di peta" title="Cari alamat di peta"><i class="fa-solid fa-magnifying-glass"></i></button></div></div>
+    <label class="booking-label" for="rental-days-input">Durasi sewa (hari)</label>
+    <input id="rental-days-input" class="form-control booking-input" type="number" name="days" min="1" step="1" value="{{ old('days', 1) }}" required>
+    <div class="duration-price-summary"><span>Estimasi sewa unit (<span id="duration-price-label">1 hari × 1 unit</span>)</span><strong id="duration-price">Rp 0</strong></div>
+</div>                            <div class="row g-2 mb-3">
+                                <div class="col-6"><label class="booking-label" for="rental-date">Tanggal mulai</label><input id="rental-date" name="start_date" class="form-control booking-input" type="date" min="{{ now('Asia/Jakarta')->format('Y-m-d') }}" value="{{ now('Asia/Jakarta')->format('Y-m-d') }}" required></div>
+                                <div class="col-6"><label class="booking-label" for="rental-location">Lokasi pengiriman</label><div class="input-group"><input id="rental-location" name="location" value="{{ old('location') }}" class="form-control booking-input" type="text" maxlength="160" placeholder="Ketik alamat atau pilih titik di peta" autocomplete="street-address" required><button id="search-delivery-location" class="btn btn-outline-primary" type="button" aria-label="Cari alamat di peta" title="Cari alamat di peta"><i class="fa-solid fa-magnifying-glass"></i></button></div></div>
                             <div class="col-12">
                                 <div class="delivery-map-frame" id="delivery-map-frame"><div id="delivery-map" role="application" aria-label="Peta pemilihan lokasi pengiriman"></div><button id="delivery-map-fullscreen" class="delivery-map-fullscreen" type="button" aria-label="Buka peta layar penuh" title="Buka peta layar penuh"><i class="fa-solid fa-expand" aria-hidden="true"></i></button></div>
                                 <p id="delivery-map-hint" class="booking-note mb-1">Klik peta untuk menentukan titik lokasi pengiriman.</p>
@@ -112,25 +119,19 @@
                             @if($service->operator_daily_rate !== null || $service->delivery_fee !== null || $service->pickup_fee !== null)
                                 <div class="booking-label mb-2">Tambahan (opsional)</div>
                                 <div class="row g-2 mb-3">
-                                    @if($service->operator_daily_rate !== null)<div class="col-6"><label class="booking-addon d-block"><input class="form-check-input me-1" type="checkbox" id="rental-operator" data-rate="{{ $service->operator_daily_rate }}"> Operator<small>+ Rp {{ number_format($service->operator_daily_rate,0,',','.') }} / hari</small></label></div>@endif
-                                    @if($service->delivery_fee !== null)<div class="col-6"><label class="booking-addon d-block"><input class="form-check-input me-1" type="checkbox" id="rental-delivery" data-rate="{{ $service->delivery_fee }}"> Pengiriman<small>+ Rp {{ number_format($service->delivery_fee,0,',','.') }} / pesanan</small></label></div>@endif
-                                    @if($service->pickup_fee !== null)<div class="col-6"><label class="booking-addon d-block"><input class="form-check-input me-1" type="checkbox" id="rental-pickup" data-rate="{{ $service->pickup_fee }}"> Pengambilan<small>+ Rp {{ number_format($service->pickup_fee,0,',','.') }} / pesanan</small></label></div>@endif
+                                    @if($service->operator_daily_rate !== null)<div class="col-12"><label class="booking-addon d-block"><input class="form-check-input me-1" type="checkbox" id="rental-operator" name="operator" value="1" data-rate="{{ $service->operator_daily_rate }}"> Operator<small>+ Rp {{ number_format($service->operator_daily_rate,0,',','.') }} / hari</small></label></div>@endif
+                                    @if($service->delivery_fee !== null || $service->pickup_fee !== null)<div class="col-12"><label class="booking-addon d-block"><input class="form-check-input me-1" type="checkbox" id="rental-delivery-return" name="delivery_return" value="1" data-rate="{{ (float) ($service->delivery_fee ?? 0) + (float) ($service->pickup_fee ?? 0) }}"> Pengiriman/Pengembalian<small>+ Rp {{ number_format((float) ($service->delivery_fee ?? 0) + (float) ($service->pickup_fee ?? 0),0,',','.') }} / pesanan</small></label></div>@endif
                                 </div>
                             @endif
                             <div class="estimate-box mb-3" aria-live="polite">
                                 <strong>Ringkasan estimasi sewa</strong>
-                                <div class="estimate-line"><span>Sewa unit</span><strong id="rental-base">—</strong></div>
+                                <div class="estimate-line"><span>Jumlah unit</span><strong id="rental-quantity-summary">1 unit</strong></div><div class="estimate-line"><span>Sewa unit</span><strong id="rental-base">—</strong></div>
                                 <div class="estimate-line"><span>Operator</span><strong id="rental-operator-total">Rp 0</strong></div>
-                                <div class="estimate-line"><span>Pengiriman</span><strong id="rental-delivery-total">Rp 0</strong></div><div class="estimate-line"><span>Pengambilan</span><strong id="rental-pickup-total">Rp 0</strong></div>
+                                <div class="estimate-line"><span>Pengiriman/Pengembalian</span><strong id="rental-delivery-return-total">Rp 0</strong></div>
                                 <div class="estimate-total"><span>Total estimasi</span><strong id="rental-total">—</strong></div>
                             </div>
-                            @if($whatsappNumber)
-                                <button class="btn btn-success w-100 fw-bold py-2" type="submit"><i class="fa-brands fa-whatsapp me-1"></i> Lanjutkan via WhatsApp <i class="fa-solid fa-arrow-right ms-1"></i></button>
-                                <p class="booking-note text-center mt-2 mb-0">Estimasi akhir dan ketersediaan unit akan dikonfirmasi oleh admin.</p>
-                            @else
-                                <a class="btn btn-primary w-100 fw-bold py-2" href="{{ route('contact') }}">Konsultasikan pemesanan</a>
-                                <p class="booking-note text-center mt-2 mb-0">Hubungi kami untuk memastikan harga dan ketersediaan unit.</p>
-                            @endif
+                            <button id="submit-rental-order" class="btn btn-success w-100 fw-bold py-2" type="submit"><i class="fa-solid fa-clipboard-check me-1"></i> Kirim Pesanan</button>
+                            <p class="booking-note text-center mt-2 mb-0">Pesanan akan masuk ke admin untuk dikonfirmasi.</p>
                         </form>
                     @else
                         <p class="text-secondary">Tarif pemesanan online untuk unit ini belum tersedia. Silakan hubungi kami untuk konsultasi harga dan ketersediaan.</p>
@@ -150,12 +151,14 @@
 <script>
 (() => {
     const form = document.getElementById('rental-estimator');
-    const days = document.getElementById('rental-days');
-    const outputDays = document.getElementById('duration-value');
+    const daysInput = document.getElementById('rental-days-input');
+    const quantityInput = document.getElementById('rental-quantity');
+    const quantityOutput = document.getElementById('rental-quantity-summary');
+    const durationPriceLabel = document.getElementById('duration-price-label');
+    const durationPriceOutput = document.getElementById('duration-price');
     const baseOutput = document.getElementById('rental-base');
     const operatorOutput = document.getElementById('rental-operator-total');
-    const deliveryOutput = document.getElementById('rental-delivery-total');
-    const pickupOutput = document.getElementById('rental-pickup-total');
+    const deliveryOutput = document.getElementById('rental-delivery-return-total');
     const totalOutput = document.getElementById('rental-total');
     const locationInput = document.getElementById('rental-location');
     const mapLink = document.getElementById('delivery-map-link');
@@ -352,58 +355,43 @@
     if (!form) return;
     const money = (amount) => 'Rp ' + new Intl.NumberFormat('id-ID').format(amount);
     const calculate = () => {
-        const duration = Number(days.value);
+        const duration = Number(daysInput.value);
+        daysInput.value = duration;
+        const quantity = Number(quantityInput.value);
+        quantityOutput.textContent = quantity + ' unit';
         const rate = Number(form.dataset.dailyRate);
-        const base = duration * rate;
+        const base = duration * rate * quantity;
+        durationPriceLabel.textContent = duration + ' hari × ' + quantity + ' unit';
+        durationPriceOutput.textContent = money(base);
         const operatorRate = Number(document.getElementById('rental-operator')?.dataset.rate || 0);
-        const deliveryRate = Number(document.getElementById('rental-delivery')?.dataset.rate || 0);
-        const operator = document.getElementById('rental-operator')?.checked ? operatorRate * duration : 0;
-        const delivery = document.getElementById('rental-delivery')?.checked ? deliveryRate : 0;
-        const pickupRate = Number(document.getElementById('rental-pickup')?.dataset.rate || 0);
-        const pickup = document.getElementById('rental-pickup')?.checked ? pickupRate : 0;
-        outputDays.textContent = duration;
+        const deliveryReturnRate = Number(document.getElementById('rental-delivery-return')?.dataset.rate || 0);
+        const operator = document.getElementById('rental-operator')?.checked ? operatorRate * duration * quantity : 0;
+        const deliveryReturn = document.getElementById('rental-delivery-return')?.checked ? deliveryReturnRate : 0;
         baseOutput.textContent = money(base);
         operatorOutput.textContent = money(operator);
-        deliveryOutput.textContent = money(delivery);
-        if (pickupOutput) pickupOutput.textContent = money(pickup);
-        totalOutput.textContent = money(base + operator + delivery + pickup);
-        document.querySelectorAll('.duration-button').forEach((button) => button.classList.toggle('active', Number(button.dataset.days) === duration));
+        deliveryOutput.textContent = money(deliveryReturn);
+        totalOutput.textContent = money(base + operator + deliveryReturn);
     };
-    days.addEventListener('input', calculate);
-    document.querySelectorAll('.duration-button').forEach((button) => button.addEventListener('click', () => {
-        days.value = button.dataset.days;
-        calculate();
-    }));
+    daysInput.addEventListener('input', () => {
+        const value = Number(daysInput.value);
+        if (Number.isInteger(value) && value >= 1 && value <= 36500) calculate();
+    });
+    quantityInput.addEventListener('input', calculate);
+
     document.getElementById('rental-operator')?.addEventListener('change', calculate);
-    document.getElementById('rental-delivery')?.addEventListener('change', calculate);
-    document.getElementById('rental-pickup')?.addEventListener('change', calculate);
-    form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const date = document.getElementById('rental-date');
-        const location = document.getElementById('rental-location');
-        if (!date.reportValidity() || !location.reportValidity()) return;
-        const operator = document.getElementById('rental-operator')?.checked;
-        const delivery = document.getElementById('rental-delivery')?.checked;
-        const pickup = document.getElementById('rental-pickup')?.checked;
-        const total = totalOutput.textContent;
-        const lines = [
-            'Halo, saya ingin memesan unit rental.',
-            'Unit: ' + form.dataset.unit,
-            'Tarif: Harian',
-            'Durasi: ' + days.value + ' hari',
-            'Tanggal mulai: ' + date.value,
-            'Alamat pengiriman: ' + location.value.trim(),
-            'Koordinat: ' + (selectedCoordinates || 'Pilih langsung dari peta untuk koordinat presisi'),
-            'Peta lokasi: https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(selectedCoordinates || location.value.trim()),
-            'Operator: ' + (operator ? 'Ya' : 'Tidak'),
-            'Pengiriman: ' + (delivery ? 'Ya' : 'Tidak'),
-            'Pengambilan: ' + (pickup ? 'Ya' : 'Tidak'),
-            'Estimasi: ' + total,
-            'Mohon konfirmasi ketersediaan dan biaya akhir.'
-        ];
-        window.open('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    document.getElementById('rental-delivery-return')?.addEventListener('change', calculate);
+    form.addEventListener('submit', () => {
+        document.getElementById('rental-coordinates').value = selectedCoordinates;
+        const submitButton = document.getElementById('submit-rental-order');
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Mengirim pesanan...';
+        }
     });
     calculate();
 })();
 </script>
 @endsection
+
+
+

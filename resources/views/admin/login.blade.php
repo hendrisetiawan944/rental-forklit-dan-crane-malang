@@ -1,14 +1,14 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Login Administrator | Rental Forklift</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         :root{--navy:#10233d;--gold:#f4b323;--muted:#697586}*{box-sizing:border-box}
-        body{min-height:100vh;margin:0;background:#f4f6f8;color:var(--navy);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+        body{min-height:100vh;margin:0;background:#f4f6f8;color:var(--navy);font-family:"Plus Jakarta Sans","Instrument Sans",system-ui,sans-serif;font-size:15px}
         .shell{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(380px,.95fr)}
         .visual{position:relative;display:flex;align-items:flex-end;overflow:hidden;padding:clamp(32px,7vw,88px);background:linear-gradient(145deg,#0a1728e8,#102b49c9),url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1600&q=85') center/cover;color:white}
         .visual:after{position:absolute;inset:auto 0 0;height:45%;content:"";background:linear-gradient(transparent,#09152599)}.visual-copy{z-index:1;max-width:580px}.eyebrow{color:var(--gold);font-size:.76rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.visual h1{font-size:clamp(2.2rem,4.6vw,4.3rem);line-height:1.06;font-weight:800;letter-spacing:-.045em;margin:16px 0}.visual p{max-width:470px;color:#d4dfeb;font-size:1.05rem;line-height:1.7}
@@ -57,5 +57,7 @@
 </script>
 </body>
 </html>
+
+
 
 

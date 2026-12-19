@@ -9,7 +9,7 @@
     <div class="card admin-card p-4 text-center"><i class="fa-solid fa-magnifying-glass text-secondary fs-3 mb-2"></i><h2 class="h5">Tidak ada hasil ditemukan</h2><p class="text-secondary mb-0">Coba kata kunci lain atau periksa ejaan pencarian.</p></div>
 @else
 <div class="row g-3">
-    @foreach([['Armada & Layanan',$services,'fa-truck-moving','services'],['Artikel',$articles,'fa-file-lines','articles'],['Berita',$news,'fa-newspaper','news'],['Pesan Masuk',$contacts,'fa-inbox','contacts']] as [$label,$items,$icon,$type])
+    @foreach([['Armada & Layanan',$services,'fa-truck-moving','services'],['Artikel',$articles,'fa-file-lines','articles'],['Berita',$news,'fa-newspaper','news'],['Pesanan Masuk',$contacts,'fa-inbox','contacts']] as [$label,$items,$icon,$type])
         @if($items->isNotEmpty())
             <div class="col-12"><section class="card admin-card p-3 p-md-4">
                 <h2 class="h5 fw-bold mb-3"><i class="fa-solid {{ $icon }} text-primary me-2"></i>{{ $label }} <span class="badge text-bg-light">{{ $items->count() }}</span></h2>
@@ -37,3 +37,5 @@
 </div>
 @endif
 @endsection
+
+
