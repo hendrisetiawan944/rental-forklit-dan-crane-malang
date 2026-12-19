@@ -1,11 +1,1 @@
-﻿{
-  "functions": {
-    "api/index.php": {
-      "runtime": "vercel-php@0.9.0"
-    }
-  },
-  "routes": [
-    { "src": "/build/(.*)", "dest": "/public/build/$1" },
-    { "src": "/(.*)", "dest": "/api/index.php" }
-  ]
-}
+{"functions":{"api/index.php":{"runtime":"vercel-php@0.9.0"}},"routes":[{"src":"/build/(.*)","dest":"/public/build/$1"},{"src":"/(.*)","dest":"/api/index.php"}]}
