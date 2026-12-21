@@ -1,25 +1,104 @@
+# ======================================
+# BASE PHP
+# ======================================
+
 FROM dunglas/frankenphp:1-php8.4-bookworm AS base
 
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-	&& install-php-extensions pdo_mysql pdo_pgsql intl zip opcache
+    && install-php-extensions \
+        pdo_mysql \
+        pdo_pgsql \
+        intl \
+        zip \
+        opcache
 
 WORKDIR /app
 
+
+# ======================================
+# INSTALL COMPOSER DEPENDENCIES
+# ======================================
+
 FROM base AS dependencies
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
 COPY composer.json composer.lock ./
-RUN composer install --no-dev --no-interaction --prefer-dist --no-scripts
+
+RUN composer install \
+    --no-dev \
+    --no-interaction \
+    --no-progress \
+    --no-scripts \
+    --optimize-autoloader \
+    --prefer-dist
+
+COPY . .
+
+RUN mkdir -p \
+    storage/framework/cache \
+    storage/framework/sessions \
+    storage/framework/views \
+    bootstrap/cache
+
+RUN composer dump-autoload \
+    --no-dev \
+    --classmap-authoritative
+
+
+# ======================================
+# BUILD FRONTEND VITE
+# ======================================
+
+FROM node:22-bookworm-slim AS frontend
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+
+RUN npm ci
+
+COPY resources ./resources
+COPY public ./public
+COPY vite.config.* ./
+
+COPY . .
+
+RUN npm run build
+
+
+# ======================================
+# PRODUCTION
+# ======================================
 
 FROM base AS runtime
-COPY --from=dependencies --chown=www-data:www-data /app/vendor /app/vendor
-COPY --chown=www-data:www-data . /app
-COPY --chown=www-data:www-data Caddyfile /etc/frankenphp/Caddyfile
 
-RUN composer dump-autoload --optimize \
-	&& chown -R www-data:www-data /app/storage /app/bootstrap/cache /config/caddy /data/caddy
+COPY --from=dependencies \
+    --chown=www-data:www-data \
+    /app /app
+
+COPY --from=frontend \
+    --chown=www-data:www-data \
+    /app/public/build /app/public/build
+
+COPY --chown=www-data:www-data \
+    Caddyfile /etc/frankenphp/Caddyfile
+
+RUN setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp \
+    && chown -R www-data:www-data \
+        /app/storage \
+        /app/bootstrap/cache \
+        /config/caddy \
+        /data/caddy
 
 ENV PORT=80 \
-	APP_ENV=production \
-	APP_DEBUG=false
+    APP_ENV=production \
+    APP_DEBUG=false \
+    LOG_CHANNEL=stderr \
+    CACHE_STORE=array \
+    SESSION_DRIVER=array \
+    QUEUE_CONNECTION=sync
 
 USER www-data
+
 CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
