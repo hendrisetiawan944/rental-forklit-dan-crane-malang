@@ -4,10 +4,12 @@ use Illuminate\Support\Str;
 use Pdo\Mysql;
 
 $mysqlSslCa = env('MYSQL_ATTR_SSL_CA');
-if (! $mysqlSslCa && str_contains((string) env('DB_HOST', '').(string) env('DB_URL', ''), 'tidbcloud.com')) {
+$isTidbCloud = str_contains((string) env('DB_HOST', '').(string) env('DB_URL', ''), 'tidbcloud.com');
+
+if (($isTidbCloud && ! $mysqlSslCa) || (is_string($mysqlSslCa) && $mysqlSslCa !== '' && ! is_file($mysqlSslCa))) {
     foreach ([
-        '/etc/pki/tls/certs/ca-bundle.crt',
         '/etc/ssl/certs/ca-certificates.crt',
+        '/etc/pki/tls/certs/ca-bundle.crt',
         '/etc/ssl/cert.pem',
     ] as $caPath) {
         if (is_file($caPath)) {
