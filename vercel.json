@@ -6,6 +6,7 @@
         }
     },
     "buildCommand": "npm ci && npm run build",
+    "outputDirectory": "public",
     "routes": [
         { "handle": "filesystem" },
         { "src": "/(.*)", "dest": "/api/index.php" }
