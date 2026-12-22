@@ -1,30 +1,13 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "framework": null,
-    "buildCommand": "npm ci && npm run build",
-    "outputDirectory": "public",
+    "buildCommand": "npm ci && npm run build && rm -rf dist && cp -r public dist && rm -f dist/index.php dist/.htaccess",
+    "outputDirectory": "dist",
     "functions": {
         "api/index.php": {
             "runtime": "vercel-php@0.7.4"
         }
     },
-    "redirects": [
-        {
-            "source": "/index.php",
-            "destination": "/",
-            "permanent": false
-        },
-        {
-            "source": "/index.php/:path*",
-            "destination": "/:path*",
-            "permanent": false
-        },
-        {
-            "source": "/.htaccess",
-            "destination": "/",
-            "permanent": false
-        }
-    ],
     "rewrites": [
         {
             "source": "/(.*)",
