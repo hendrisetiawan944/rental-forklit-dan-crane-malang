@@ -1,17 +1,28 @@
 <?php
+
 namespace App\Models;
+
+use App\Support\MediaStorage;
 use Illuminate\Database\Eloquent\Model;
-class Service extends Model {
-    protected $fillable = ['title','category','brand_model','slug','excerpt','description','specifications','capacity','price_label','daily_rate','operator_daily_rate','delivery_fee','pickup_fee','image','is_published','views'];
+
+class Service extends Model
+{
+    protected $fillable = ['title', 'category', 'brand_model', 'slug', 'excerpt', 'description', 'specifications', 'capacity', 'price_label', 'daily_rate', 'operator_daily_rate', 'delivery_fee', 'pickup_fee', 'image', 'is_published', 'views'];
+
     protected $casts = ['is_published' => 'boolean'];
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return MediaStorage::url($this->image);
+    }
 
     public function getDisplayImageAttribute(): ?string
     {
-        return $this->image;
+        return $this->image_url;
     }
 
-    public function getDisplayImageUrlAttribute(): string
+    public function getDisplayImageUrlAttribute(): ?string
     {
-        return \App\Support\ImageUrl::resolve($this->display_image);
+        return $this->image_url;
     }
 }

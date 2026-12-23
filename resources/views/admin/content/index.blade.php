@@ -13,6 +13,7 @@
             <tbody>
             @forelse($items as $item)
                 <tr>
+                    @if($type === 'services')<td>@if($item->image_url)<img src="{{ $item->image_url }}" alt="{{ $item->title }}" style="width:64px;height:48px;object-fit:cover;background:#edf1f5;border-radius:7px">@else<span class="text-secondary small">Belum ada foto</span>@endif</td>@endif
                     @if($type === 'services')<td><x-safe-image :src="$item->display_image" :alt="$item->title" style="width:64px;height:48px;object-fit:cover;background:#edf1f5;border-radius:7px" /></td>@endif
                     <td class="fw-semibold">{{ $item->title }}</td>
                     <td>{{ $type === 'services' ? ($item->category ?: '—') : ($item->category?->name ?: '—') }}</td>

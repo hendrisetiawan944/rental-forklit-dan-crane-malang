@@ -7,10 +7,10 @@ use App\Models\Article;
 use App\Models\Category;
 use App\Models\News;
 use App\Models\Service;
+use App\Support\MediaStorage;
 use App\Support\RichContent;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -116,8 +116,9 @@ class ContentController extends Controller
             }
         }
 
+        unset($data['image']);
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('content', config('filesystems.media_disk', 'public'));
+            $data['image'] = MediaStorage::upload($request->file('image'), $type);
         } elseif ($imageUrl !== '') {
             $data['image'] = $imageUrl;
         }
@@ -169,6 +170,7 @@ class ContentController extends Controller
             }
         }
 
+<<<<<<< HEAD
         if ($removeImage && ! $request->hasFile('image') && $imageUrl === '') {
             $data['image'] = null;
         } elseif ($request->hasFile('image')) {
@@ -176,11 +178,17 @@ class ContentController extends Controller
                 Storage::disk(config('filesystems.media_disk', 'public'))->delete($model->image);
             }
             $data['image'] = $request->file('image')->store('content', config('filesystems.media_disk', 'public'));
+=======
+        unset($data['image']);
+        $oldImage = $model->image;
+        $hasNewImage = false;
+        if ($request->hasFile('image')) {
+            $data['image'] = MediaStorage::upload($request->file('image'), $type);
+            $hasNewImage = true;
+>>>>>>> c82dda67d018bf1e73c57963cb0b120f3908b66e
         } elseif ($imageUrl !== '') {
-            if ($model->image && ! filter_var($model->image, FILTER_VALIDATE_URL)) {
-                Storage::disk(config('filesystems.media_disk', 'public'))->delete($model->image);
-            }
             $data['image'] = $imageUrl;
+            $hasNewImage = true;
         }
 
         if ($type === 'services') {
@@ -193,6 +201,10 @@ class ContentController extends Controller
 
         $model->update($data);
 
+        if ($hasNewImage && $oldImage && $oldImage !== $data['image']) {
+            MediaStorage::delete($oldImage);
+        }
+
         return redirect()->route("admin.{$type}.index")->with('success', 'Konten berhasil diperbarui.');
     }
 
@@ -201,8 +213,8 @@ class ContentController extends Controller
         $type = $this->type($request);
         $model = $this->model($type)->findOrFail($id);
 
-        if ($model->image && ! filter_var($model->image, FILTER_VALIDATE_URL)) {
-            Storage::disk(config('filesystems.media_disk', 'public'))->delete($model->image);
+        if ($model->image) {
+            MediaStorage::delete($model->image);
         }
 
         $model->delete();

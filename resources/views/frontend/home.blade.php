@@ -82,6 +82,11 @@
             @forelse($services as $service)
                 <div class="col-md-6 col-lg-4">
                     <article class="service-card">
+                        @if($service->image_url)
+                            <img src="{{ $service->image_url }}" alt="{{ $service->title }}" loading="lazy">
+                        @else
+                            <div class="placeholder-img"><i class="fa-solid fa-truck-moving" aria-hidden="true"></i></div>
+                        @endif
                         <x-safe-image :src="$service->display_image" :alt="$service->title" loading="lazy" />
                         <div class="service-card-body">
                             <h3>{{ $service->title }}</h3>
@@ -139,6 +144,7 @@
                 @forelse($articles as $item)
                     <div class="col-12 col-sm-6 col-lg-4"><article class="post-card">
                         <div class="post-image">
+                            @if($item->image_url)<img src="{{ $item->image_url }}" alt="{{ $item->title }}" loading="lazy">@else<i class="fa-regular fa-file-lines" aria-hidden="true"></i>@endif
                             <x-safe-image :src="$item->image" :alt="$item->title" loading="lazy" />
                         </div>
                         <div class="post-content"><small>{{ optional($item->published_at)->format('d M Y') }}</small><h5>{{ $item->title }}</h5><p>{{ $item->excerpt }}</p><a href="{{ route('articles.show',$item->slug) }}">Baca selengkapnya <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
@@ -160,6 +166,7 @@
                 @foreach($news as $item)
                     <div class="col-12 col-sm-6 col-lg-4"><article class="post-card">
                         <div class="post-image">
+                            @if($item->image_url)<img src="{{ $item->image_url }}" alt="{{ $item->title }}" loading="lazy">@else<i class="fa-regular fa-newspaper" aria-hidden="true"></i>@endif
                             <x-safe-image :src="$item->image" :alt="$item->title" loading="lazy" />
                         </div>
                         <div class="post-content"><small>{{ optional($item->published_at)->format('d M Y') }}</small><h5>{{ $item->title }}</h5><p>{{ $item->excerpt }}</p><a href="{{ route('news.show',$item->slug) }}">Baca selengkapnya <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>

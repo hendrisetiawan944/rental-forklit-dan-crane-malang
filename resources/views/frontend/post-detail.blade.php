@@ -19,6 +19,9 @@
                     <span><i class="fa-regular fa-eye" aria-hidden="true"></i>{{ number_format($item->views) }} tayangan</span>
                 </div>
             </header>
+            @if($item->image_url)
+                <figure class="post-detail-image"><img src="{{ $item->image_url }}" alt="{{ $item->title }}"></figure>
+            @endif
             <figure class="post-detail-image"><x-safe-image :src="$item->image" :alt="$item->title" /></figure>
             @if($item->excerpt)<p class="post-detail-excerpt">{{ $item->excerpt }}</p>@endif
             <div class="article-body post-detail-content">{!! \App\Support\RichContent::sanitize($item->content) !!}</div>
@@ -40,6 +43,7 @@
                     <div class="related-post-list">
                         @foreach($related as $relatedItem)
                             <a class="related-post" href="{{ route($isNews ? 'news.show' : 'articles.show',$relatedItem->slug) }}">
+                                @if($relatedItem->image_url)<img src="{{ $relatedItem->image_url }}" alt="" loading="lazy">@else<div class="related-post-placeholder"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></div>@endif
                                 <x-safe-image :src="$relatedItem->image" alt="" loading="lazy" />
                                 <span><strong>{{ $relatedItem->title }}</strong>@if($relatedItem->published_at)<small>{{ $relatedItem->published_at->format('d M Y') }}</small>@endif</span>
                             </a>
