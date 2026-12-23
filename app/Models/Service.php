@@ -18,6 +18,15 @@ class Service extends Model
 
     public function getDisplayImageAttribute(): ?string
     {
+<<<<<<< HEAD
         return $this->image_url;
+=======
+        return $this->image;
+    }
+
+    public function getDisplayImageUrlAttribute(): string
+    {
+        return \App\Support\ImageUrl::resolve($this->display_image);
+>>>>>>> origin/main
     }
 }
