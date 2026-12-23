@@ -23,7 +23,7 @@
 <main class="container section-pad services-list"><div class="row g-4">
     @forelse($services as $service)
         <div class="col-md-6 col-lg-4"><article class="service-card">
-            @if($service->display_image)<img src="{{ Storage::url($service->display_image) }}" alt="{{ $service->title }}" loading="lazy">@else<div class="placeholder-img"><i class="fa-solid fa-truck-moving" aria-hidden="true"></i></div>@endif
+            @if($service->image_url)<img src="{{ $service->image_url }}" alt="{{ $service->title }}" loading="lazy">@else<div class="placeholder-img"><i class="fa-solid fa-truck-moving" aria-hidden="true"></i></div>@endif
             <div class="service-card-body"><h4>{{ $service->title }}</h4>
                 @if($service->brand_model || $service->capacity)<div class="service-specs">@if($service->brand_model)<span><strong>Merek/tipe:</strong> {{ $service->brand_model }}</span>@endif @if($service->capacity)<span><strong>Kapasitas:</strong> {{ $service->capacity }}</span>@endif</div>@endif
                 <p class="service-description">{{ \Illuminate\Support\Str::limit($service->specifications ?: ($service->description ?: $service->excerpt), 140) }}</p>

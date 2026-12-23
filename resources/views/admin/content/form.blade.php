@@ -32,15 +32,15 @@
     <label class="form-label" for="image">Foto {{ $isService ? 'armada / layanan' : 'thumbnail' }}</label>
     @if($isService)
         <div class="service-photo-preview mb-3" id="service-photo-preview">
-            @if($item?->image)<img src="{{ Storage::url($item->image) }}" alt="Pratinjau foto {{ $item->title }}" id="service-photo-preview-image">
+            @if($item?->image_url)<img src="{{ $item->image_url }}" alt="Pratinjau foto {{ $item->title }}" id="service-photo-preview-image">
             @else<div class="service-photo-placeholder" id="service-photo-placeholder"><i class="fa-regular fa-image d-block"></i><span>Pratinjau foto 1200 × 600</span></div>@endif
         </div>
         <input id="image" class="form-control @error('image') is-invalid @enderror" type="file" name="image" accept="image/jpeg,image/png,image/webp">
         <small class="text-secondary d-block mt-1">Pilih foto JPG, PNG, atau WEBP. Seluruh foto dipertahankan dan disimpan dalam kanvas 1200 × 600 piksel tanpa pemotongan. Kosongkan jika ingin mempertahankan foto saat ini.</small>
     @else
         <div class="article-photo-preview mb-3" id="article-photo-preview">
-            @if($item?->image)
-                <img src="{{ Storage::url($item->image) }}" alt="Pratinjau foto {{ $item->title }}" id="article-photo-preview-image">
+            @if($item?->image_url)
+                <img src="{{ $item->image_url }}" alt="Pratinjau foto {{ $item->title }}" id="article-photo-preview-image">
             @else
                 <div class="article-photo-placeholder" id="article-photo-placeholder"><i class="fa-regular fa-image d-block"></i><span>Pratinjau foto 1200 × 600</span></div>
             @endif

@@ -7,10 +7,10 @@ use App\Models\Article;
 use App\Models\Category;
 use App\Models\News;
 use App\Models\Service;
+use App\Support\MediaStorage;
 use App\Support\RichContent;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -112,8 +112,9 @@ class ContentController extends Controller
             }
         }
 
+        unset($data['image']);
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('content', 'public');
+            $data['image'] = MediaStorage::upload($request->file('image'), $type);
         }
 
         if ($type === 'services') {
@@ -160,11 +161,12 @@ class ContentController extends Controller
             }
         }
 
+        unset($data['image']);
+        $oldImage = $model->image;
+        $hasNewImage = false;
         if ($request->hasFile('image')) {
-            if ($model->image) {
-                Storage::disk('public')->delete($model->image);
-            }
-            $data['image'] = $request->file('image')->store('content', 'public');
+            $data['image'] = MediaStorage::upload($request->file('image'), $type);
+            $hasNewImage = true;
         }
 
         if ($type === 'services') {
@@ -177,6 +179,10 @@ class ContentController extends Controller
 
         $model->update($data);
 
+        if ($hasNewImage && $oldImage && $oldImage !== $data['image']) {
+            MediaStorage::delete($oldImage);
+        }
+
         return redirect()->route("admin.{$type}.index")->with('success', 'Konten berhasil diperbarui.');
     }
 
@@ -186,7 +192,7 @@ class ContentController extends Controller
         $model = $this->model($type)->findOrFail($id);
 
         if ($model->image) {
-            Storage::disk('public')->delete($model->image);
+            MediaStorage::delete($model->image);
         }
 
         $model->delete();

@@ -66,7 +66,7 @@
         <div class="col-lg-7">
             <article class="unit-detail-card">
                 <div class="unit-image-wrap">
-                    @if($service->display_image)<img src="{{ Storage::url($service->display_image) }}" alt="Foto {{ $service->title }}">@else<div class="placeholder-img w-100 h-100 d-grid place-items-center"><i class="fa-solid fa-truck-moving fa-3x" aria-hidden="true"></i></div>@endif
+                    @if($service->image_url)<img src="{{ $service->image_url }}" alt="Foto {{ $service->title }}">@else<div class="placeholder-img w-100 h-100 d-grid place-items-center"><i class="fa-solid fa-truck-moving fa-3x" aria-hidden="true"></i></div>@endif
                 </div>
                 <div class="unit-detail-content">
                     @if($service->brand_model || $service->capacity || $service->specifications)
