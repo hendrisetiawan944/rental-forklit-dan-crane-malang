@@ -20,10 +20,16 @@ class ImageUrl
             return $value;
         }
 
+        // Normalize legacy values before deciding whether they are repo assets
+        // or files on the configured media disk. Repeated prefixes have existed
+        // in old rows (for example storage/storage/content/... and images/images/...).
         $path = ltrim(str_replace('\\', '/', $value), '/');
         $path = preg_replace('#/+#', '/', $path);
-        $path = preg_replace('#^(storage/)+#', '', $path);
-        $path = preg_replace('#^public/#', '', $path);
+        do {
+            $previous = $path;
+            $path = preg_replace('#^(?:(?:public|storage)/)+#', '', $path);
+            $path = preg_replace('#^(?:images/)+#', 'images/', $path);
+        } while ($path !== $previous);
 
         if (Str::startsWith($path, 'images/')) {
             return is_file(public_path($path)) ? asset($path) : $fallback;
@@ -31,8 +37,8 @@ class ImageUrl
 
         $disk = config('filesystems.media_disk', 'public');
 
-        return Storage::disk($disk)->exists($path)
-            ? Storage::disk($disk)->url($path)
-            : $fallback;
+        $storage = Storage::disk($disk);
+
+        return $storage->exists($path) ? $storage->url($path) : $fallback;
     }
 }
