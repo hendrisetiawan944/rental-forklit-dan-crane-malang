@@ -14,11 +14,7 @@
             <div class="col-12 col-sm-6 col-lg-4">
                 <article class="post-card">
                     <div class="post-image">
-                        @if($item->image)
-                            <img src="{{ Storage::url($item->image) }}" alt="{{ $item->title }}" loading="lazy">
-                        @else
-                            <i class="fa-regular fa-newspaper" aria-hidden="true"></i>
-                        @endif
+                        <x-safe-image :src="$item->image" :alt="$item->title" loading="lazy" />
                     </div>
                     <div class="post-content">
                         <small>{{ optional($item->published_at)->format('d M Y') }}</small>

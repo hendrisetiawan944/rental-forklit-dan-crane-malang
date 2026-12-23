@@ -11,7 +11,7 @@
                 @foreach($group['items'] as $item)
                     @php($resultImage=$group['route']==='services.show' ? $item->display_image : $item->image)
                     <div class="col-12 col-sm-6 col-lg-4"><article class="post-card h-100">
-                        <div class="post-image">@if($resultImage)<img src="{{ Storage::url($resultImage) }}" alt="{{ $item->title }}" loading="lazy">@else<i class="fa-regular fa-file-lines" aria-hidden="true"></i>@endif</div>
+                        <div class="post-image"><x-safe-image :src="$resultImage" :alt="$item->title" loading="lazy" /></div>
                         <div class="post-content">@if(isset($item->published_at))<small>{{ optional($item->published_at)->format('d M Y') }}</small>@else<small>{{ $group['label'] }}</small>@endif<h5>{{ $item->title }}</h5><p>{{ $item->excerpt }}</p><a href="{{ route($group['route'],$item->slug) }}">Lihat selengkapnya <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
                     </article></div>
                 @endforeach

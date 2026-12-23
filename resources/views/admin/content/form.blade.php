@@ -32,20 +32,28 @@
     <label class="form-label" for="image">Foto {{ $isService ? 'armada / layanan' : 'thumbnail' }}</label>
     @if($isService)
         <div class="service-photo-preview mb-3" id="service-photo-preview">
-            @if($item?->image)<img src="{{ Storage::url($item->image) }}" alt="Pratinjau foto {{ $item->title }}" id="service-photo-preview-image">
+            @if($item?->image)<img src="{{ $item->display_image_url }}" alt="Pratinjau foto {{ $item->title }}" id="service-photo-preview-image" onerror="this.onerror=null;this.src='{{ asset('images/image-placeholder.svg') }}';">
             @else<div class="service-photo-placeholder" id="service-photo-placeholder"><i class="fa-regular fa-image d-block"></i><span>Pratinjau foto 1200 × 600</span></div>@endif
         </div>
         <input id="image" class="form-control @error('image') is-invalid @enderror" type="file" name="image" accept="image/jpeg,image/png,image/webp">
+        <label class="form-label mt-3" for="image_url">Atau URL foto eksternal</label>
+        <input id="image_url" class="form-control @error('image_url') is-invalid @enderror" type="url" name="image_url" value="{{ old('image_url', isset($item?->image) && filter_var($item->image, FILTER_VALIDATE_URL) ? $item->image : '') }}" placeholder="https://...">
+        <div class="form-text">Gunakan URL publik dari S3-compatible storage, Supabase Storage, atau Cloudinary. Unggah file perlu disk persisten di server.</div>
+        @error('image_url')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
         <small class="text-secondary d-block mt-1">Pilih foto JPG, PNG, atau WEBP. Seluruh foto dipertahankan dan disimpan dalam kanvas 1200 × 600 piksel tanpa pemotongan. Kosongkan jika ingin mempertahankan foto saat ini.</small>
     @else
         <div class="article-photo-preview mb-3" id="article-photo-preview">
             @if($item?->image)
-                <img src="{{ Storage::url($item->image) }}" alt="Pratinjau foto {{ $item->title }}" id="article-photo-preview-image">
+                <img src="{{ $item->image_url }}" alt="Pratinjau foto {{ $item->title }}" id="article-photo-preview-image" onerror="this.onerror=null;this.src='{{ asset('images/image-placeholder.svg') }}';">
             @else
                 <div class="article-photo-placeholder" id="article-photo-placeholder"><i class="fa-regular fa-image d-block"></i><span>Pratinjau foto 1200 × 600</span></div>
             @endif
         </div>
         <input id="image" class="form-control @error('image') is-invalid @enderror" type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif">
+        <label class="form-label mt-3" for="image_url">Atau URL foto eksternal</label>
+        <input id="image_url" class="form-control @error('image_url') is-invalid @enderror" type="url" name="image_url" value="{{ old('image_url', isset($item?->image) && filter_var($item->image, FILTER_VALIDATE_URL) ? $item->image : '') }}" placeholder="https://...">
+        <div class="form-text">Gunakan URL publik dari S3-compatible storage, Supabase Storage, atau Cloudinary. Foto yang diunggah lewat file memerlukan disk persisten di server.</div>
+        @error('image_url')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
         <small class="text-secondary d-block mt-1">Format JPG, PNG, WEBP, atau GIF. Maksimal 3 MB. Area thumbnail berasio 1200 × 600; gambar ditampilkan utuh.</small>
     @endif
     @error('image')<div class="text-danger small mt-1">{{ $message }}</div>@enderror

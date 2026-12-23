@@ -7,22 +7,11 @@ class Service extends Model {
 
     public function getDisplayImageAttribute(): ?string
     {
-        if ($this->image) {
-            return $this->image;
-        }
+        return $this->image;
+    }
 
-        $label = strtolower(implode(' ', array_filter([
-            $this->category,
-            $this->title,
-            $this->brand_model,
-            $this->capacity,
-        ])));
-
-        return match (true) {
-            str_contains($label, 'forklift') => 'content/EzCUXUWK2SgfRJKz08sNmdCblIeLaedo6pBgUCzU.jpg',
-            str_contains($label, 'truck crane') => 'content/YySYKbcMLJCrmqlOK2w3L7Q1kpJpslgwb2T6Zox1.jpg',
-            str_contains($label, 'crane') => 'content/f3HcYR4RsizpO708uTl6L9ssnTMHWvq5kEVJQX8A.webp',
-            default => null,
-        };
+    public function getDisplayImageUrlAttribute(): string
+    {
+        return \App\Support\ImageUrl::resolve($this->display_image);
     }
 }

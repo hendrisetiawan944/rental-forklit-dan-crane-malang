@@ -43,6 +43,7 @@ class ContentController extends Controller
             'slug' => ['nullable', 'string', 'max:210', Rule::unique($table, 'slug')->ignore($id)],
             'excerpt' => ['nullable', 'string', 'max:1000'],
             'image' => ['nullable', 'image', 'max:3072'],
+            'image_url' => ['nullable', 'url', 'max:2048'],
         ];
 
         if ($type === 'services') {
@@ -96,6 +97,8 @@ class ContentController extends Controller
         $slug = Str::slug($request->input('slug') ?: $request->input('title'));
         $request->merge(['slug' => $slug]);
         $data = $request->validate($this->rules($type));
+        $imageUrl = trim((string) ($data['image_url'] ?? ''));
+        unset($data['image_url']);
         if ($type !== 'services') {
             $data['content'] = RichContent::sanitize($data['content']);
         }
@@ -113,7 +116,9 @@ class ContentController extends Controller
         }
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('content', 'public');
+            $data['image'] = $request->file('image')->store('content', config('filesystems.media_disk', 'public'));
+        } elseif ($imageUrl !== '') {
+            $data['image'] = $imageUrl;
         }
 
         if ($type === 'services') {
@@ -144,6 +149,8 @@ class ContentController extends Controller
         $slug = Str::slug($request->input('slug') ?: $request->input('title'));
         $request->merge(['slug' => $slug]);
         $data = $request->validate($this->rules($type, $model->id));
+        $imageUrl = trim((string) ($data['image_url'] ?? ''));
+        unset($data['image_url']);
         if ($type !== 'services') {
             $data['content'] = RichContent::sanitize($data['content']);
         }
@@ -161,10 +168,15 @@ class ContentController extends Controller
         }
 
         if ($request->hasFile('image')) {
-            if ($model->image) {
-                Storage::disk('public')->delete($model->image);
+            if ($model->image && ! filter_var($model->image, FILTER_VALIDATE_URL)) {
+                Storage::disk(config('filesystems.media_disk', 'public'))->delete($model->image);
             }
-            $data['image'] = $request->file('image')->store('content', 'public');
+            $data['image'] = $request->file('image')->store('content', config('filesystems.media_disk', 'public'));
+        } elseif ($imageUrl !== '') {
+            if ($model->image && ! filter_var($model->image, FILTER_VALIDATE_URL)) {
+                Storage::disk(config('filesystems.media_disk', 'public'))->delete($model->image);
+            }
+            $data['image'] = $imageUrl;
         }
 
         if ($type === 'services') {
@@ -185,8 +197,8 @@ class ContentController extends Controller
         $type = $this->type($request);
         $model = $this->model($type)->findOrFail($id);
 
-        if ($model->image) {
-            Storage::disk('public')->delete($model->image);
+        if ($model->image && ! filter_var($model->image, FILTER_VALIDATE_URL)) {
+            Storage::disk(config('filesystems.media_disk', 'public'))->delete($model->image);
         }
 
         $model->delete();
