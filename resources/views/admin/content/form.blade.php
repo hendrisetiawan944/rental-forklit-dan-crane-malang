@@ -33,7 +33,6 @@
     @if($isService)
         <div class="service-photo-preview mb-3" id="service-photo-preview">
             @if($item?->image_url)<img src="{{ $item->image_url }}" alt="Pratinjau foto {{ $item->title }}" id="service-photo-preview-image">
-            @if($item?->image)<img src="{{ $item->display_image_url }}" alt="Pratinjau foto {{ $item->title }}" id="service-photo-preview-image" onerror="this.onerror=null;this.src='{{ asset('images/image-placeholder.svg') }}';">
             @else<div class="service-photo-placeholder" id="service-photo-placeholder"><i class="fa-regular fa-image d-block"></i><span>Pratinjau foto 1200 × 600</span></div>@endif
         </div>
         <input id="image" class="form-control @error('image') is-invalid @enderror" type="file" name="image" accept="image/jpeg,image/png,image/webp">
@@ -46,8 +45,6 @@
         <div class="article-photo-preview mb-3" id="article-photo-preview">
             @if($item?->image_url)
                 <img src="{{ $item->image_url }}" alt="Pratinjau foto {{ $item->title }}" id="article-photo-preview-image">
-            @if($item?->image)
-                <img src="{{ $item->image_url }}" alt="Pratinjau foto {{ $item->title }}" id="article-photo-preview-image" onerror="this.onerror=null;this.src='{{ asset('images/image-placeholder.svg') }}';">
             @else
                 <div class="article-photo-placeholder" id="article-photo-placeholder"><i class="fa-regular fa-image d-block"></i><span>Pratinjau foto 1200 × 600</span></div>
             @endif
