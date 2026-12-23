@@ -99,7 +99,7 @@ class ContentController extends Controller
         $request->merge(['slug' => $slug]);
         $data = $request->validate($this->rules($type));
         $imageUrl = trim((string) ($data['image_url'] ?? ''));
-        unset($data['image_url']);
+        unset($data['image'], $data['image_url'], $data['remove_image']);
         if ($type !== 'services') {
             $data['content'] = RichContent::sanitize($data['content']);
         }
@@ -116,7 +116,6 @@ class ContentController extends Controller
             }
         }
 
-        unset($data['image']);
         if ($request->hasFile('image')) {
             $data['image'] = MediaStorage::upload($request->file('image'), $type);
         } elseif ($imageUrl !== '') {
@@ -153,7 +152,8 @@ class ContentController extends Controller
         $data = $request->validate($this->rules($type, $model->id));
         $imageUrl = trim((string) ($data['image_url'] ?? ''));
         $removeImage = $request->boolean('remove_image');
-        unset($data['image_url']);
+        $oldImage = $model->image;
+        unset($data['image'], $data['image_url'], $data['remove_image']);
         if ($type !== 'services') {
             $data['content'] = RichContent::sanitize($data['content']);
         }
@@ -170,25 +170,12 @@ class ContentController extends Controller
             }
         }
 
-<<<<<<< HEAD
-        if ($removeImage && ! $request->hasFile('image') && $imageUrl === '') {
-            $data['image'] = null;
-        } elseif ($request->hasFile('image')) {
-            if ($model->image && ! filter_var($model->image, FILTER_VALIDATE_URL)) {
-                Storage::disk(config('filesystems.media_disk', 'public'))->delete($model->image);
-            }
-            $data['image'] = $request->file('image')->store('content', config('filesystems.media_disk', 'public'));
-=======
-        unset($data['image']);
-        $oldImage = $model->image;
-        $hasNewImage = false;
         if ($request->hasFile('image')) {
             $data['image'] = MediaStorage::upload($request->file('image'), $type);
-            $hasNewImage = true;
->>>>>>> c82dda67d018bf1e73c57963cb0b120f3908b66e
         } elseif ($imageUrl !== '') {
             $data['image'] = $imageUrl;
-            $hasNewImage = true;
+        } elseif ($removeImage) {
+            $data['image'] = null;
         }
 
         if ($type === 'services') {
@@ -201,7 +188,7 @@ class ContentController extends Controller
 
         $model->update($data);
 
-        if ($hasNewImage && $oldImage && $oldImage !== $data['image']) {
+        if (array_key_exists('image', $data) && $oldImage && $oldImage !== $data['image']) {
             MediaStorage::delete($oldImage);
         }
 
