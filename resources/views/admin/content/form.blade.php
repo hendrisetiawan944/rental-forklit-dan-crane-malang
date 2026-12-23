@@ -56,6 +56,12 @@
         @error('image_url')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
         <small class="text-secondary d-block mt-1">Format JPG, PNG, WEBP, atau GIF. Maksimal 3 MB. Area thumbnail berasio 1200 × 600; gambar ditampilkan utuh.</small>
     @endif
+    @if($item?->image)
+        <div class="form-check mt-2 mb-3">
+            <input class="form-check-input" type="checkbox" name="remove_image" id="remove-image" value="1" @checked(old('remove_image'))>
+            <label class="form-check-label" for="remove-image">Hapus foto saja, konten tetap disimpan</label>
+        </div>
+    @endif
     @error('image')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
 </div>
 <button id="save-content-button" class="btn btn-warning fw-bold" type="submit"><span id="save-content-label">Simpan</span></button> <a class="btn btn-light" href="{{ route('admin.'.$type.'.index') }}">Batal</a>
