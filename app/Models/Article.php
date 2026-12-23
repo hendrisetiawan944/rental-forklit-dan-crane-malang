@@ -21,8 +21,6 @@ class Article extends Model
     {
         return MediaStorage::url($this->image);
     }
-    public function getImageUrlAttribute(): string { return \App\Support\ImageUrl::resolve($this->image); }
-    public function category() { return $this->belongsTo(Category::class); }
 
     public function scopePublished(Builder $query): Builder
     {
