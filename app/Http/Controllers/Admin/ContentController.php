@@ -117,13 +117,10 @@ class ContentController extends Controller
 
         unset($data['image']);
         if ($request->hasFile('image')) {
-<<<<<<< HEAD
             $data['image'] = MediaStorage::upload($request->file('image'), $type);
-=======
             $data['image'] = $request->file('image')->store('content', config('filesystems.media_disk', 'public'));
         } elseif ($imageUrl !== '') {
             $data['image'] = $imageUrl;
->>>>>>> origin/main
         }
 
         if ($type === 'services') {
@@ -176,10 +173,8 @@ class ContentController extends Controller
         $oldImage = $model->image;
         $hasNewImage = false;
         if ($request->hasFile('image')) {
-<<<<<<< HEAD
             $data['image'] = MediaStorage::upload($request->file('image'), $type);
             $hasNewImage = true;
-=======
             if ($model->image && ! filter_var($model->image, FILTER_VALIDATE_URL)) {
                 Storage::disk(config('filesystems.media_disk', 'public'))->delete($model->image);
             }
@@ -189,7 +184,6 @@ class ContentController extends Controller
                 Storage::disk(config('filesystems.media_disk', 'public'))->delete($model->image);
             }
             $data['image'] = $imageUrl;
->>>>>>> origin/main
         }
 
         if ($type === 'services') {
@@ -214,13 +208,10 @@ class ContentController extends Controller
         $type = $this->type($request);
         $model = $this->model($type)->findOrFail($id);
 
-<<<<<<< HEAD
         if ($model->image) {
             MediaStorage::delete($model->image);
-=======
         if ($model->image && ! filter_var($model->image, FILTER_VALIDATE_URL)) {
             Storage::disk(config('filesystems.media_disk', 'public'))->delete($model->image);
->>>>>>> origin/main
         }
 
         $model->delete();

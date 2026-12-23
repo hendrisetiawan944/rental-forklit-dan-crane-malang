@@ -22,15 +22,12 @@
             <div class="col-12">
                 <article class="post-card">
                     <div class="post-image">
-<<<<<<< HEAD
                         @if($item->image_url)
                             <img src="{{ $item->image_url }}" alt="{{ $item->title }}" loading="lazy">
                         @else
                             <i class="fa-regular fa-newspaper" aria-hidden="true"></i>
                         @endif
-=======
                         <x-safe-image :src="$item->image" :alt="$item->title" loading="lazy" />
->>>>>>> origin/main
                     </div>
                     <div class="post-content">
                         <small>{{ optional($item->published_at)->format('d M Y') }}</small>

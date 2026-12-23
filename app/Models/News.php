@@ -11,7 +11,6 @@ class News extends Model
     protected $fillable = ['title', 'slug', 'excerpt', 'content', 'category_id', 'image', 'status', 'published_at', 'views'];
 
     protected $casts = ['published_at' => 'datetime'];
-<<<<<<< HEAD
 
     public function category()
     {
@@ -22,10 +21,8 @@ class News extends Model
     {
         return MediaStorage::url($this->image);
     }
-=======
     public function getImageUrlAttribute(): string { return \App\Support\ImageUrl::resolve($this->image); }
     public function category() { return $this->belongsTo(Category::class); }
->>>>>>> origin/main
 
     public function scopePublished(Builder $query): Builder
     {
